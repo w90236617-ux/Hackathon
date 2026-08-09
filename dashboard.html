@@ -1,0 +1,1537 @@
+<!DOCTYPE html>
+
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="description" content="FitAI — Your AI powered personal fitness dashboard">
+
+<title>FitAI | Dashboard</title>
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+>
+
+<!-- Remix Icons -->
+<link
+    href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css"
+    rel="stylesheet"
+>
+
+<!-- Toastify CSS -->
+<link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css"
+>
+
+<!-- Dashboard CSS -->
+<link rel="stylesheet" href="./dashboard.css">
+```
+
+</head>
+
+<body>
+
+```
+<!-- PAGE LOADER -->
+<div class="page-loader" id="pageLoader">
+    <div class="loader-orb">
+        <div class="loader-core">
+            <i class="ri-heart-pulse-line"></i>
+        </div>
+    </div>
+
+    <span>Preparing your FitAI dashboard...</span>
+</div>
+
+
+<!-- 3D BACKGROUND -->
+<div class="background-3d" aria-hidden="true">
+
+    <div class="scene-grid"></div>
+
+    <div class="orb orb-one"></div>
+    <div class="orb orb-two"></div>
+    <div class="orb orb-three"></div>
+
+    <div class="floating-ring ring-one"></div>
+    <div class="floating-ring ring-two"></div>
+
+    <div class="particle particle-one"></div>
+    <div class="particle particle-two"></div>
+    <div class="particle particle-three"></div>
+    <div class="particle particle-four"></div>
+    <div class="particle particle-five"></div>
+
+</div>
+
+
+<!-- APP -->
+<div class="app-shell">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <!-- BRAND -->
+        <a href="./dashboard.html" class="brand">
+
+            <div class="brand-icon">
+                <i class="ri-heart-pulse-line"></i>
+            </div>
+
+            <div class="brand-text">
+                <span>Fit<span>AI</span></span>
+                <small>AI FITNESS COACH</small>
+            </div>
+
+        </a>
+
+
+        <!-- NAVIGATION -->
+        <nav class="sidebar-nav">
+
+            <span class="nav-label">MAIN MENU</span>
+
+            <a href="#dashboard" class="nav-item active" data-section="dashboard">
+                <span class="nav-icon">
+                    <i class="ri-dashboard-3-line"></i>
+                </span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="#workout" class="nav-item" data-section="workout">
+                <span class="nav-icon">
+                    <i class="ri-heart-pulse-line"></i>
+                </span>
+                <span>Workout</span>
+            </a>
+
+            <a href="#nutrition" class="nav-item" data-section="nutrition">
+                <span class="nav-icon">
+                    <i class="ri-restaurant-2-line"></i>
+                </span>
+                <span>Nutrition</span>
+            </a>
+
+            <a href="#progress" class="nav-item" data-section="progress">
+                <span class="nav-icon">
+                    <i class="ri-line-chart-line"></i>
+                </span>
+                <span>Progress</span>
+            </a>
+
+            <a href="#body-analysis" class="nav-item" data-section="body-analysis">
+                <span class="nav-icon">
+                    <i class="ri-body-scan-line"></i>
+                </span>
+                <span>Body Analysis</span>
+            </a>
+
+
+            <span class="nav-label nav-label-space">AI TOOLS</span>
+
+            <a href="#ai-coach" class="nav-item" data-section="ai-coach">
+
+                <span class="nav-icon ai-icon">
+                    <i class="ri-sparkling-2-line"></i>
+                </span>
+
+                <span>AI Coach</span>
+
+                <span class="nav-new">AI</span>
+
+            </a>
+
+            <a href="#habits" class="nav-item" data-section="habits">
+
+                <span class="nav-icon">
+                    <i class="ri-checkbox-circle-line"></i>
+                </span>
+
+                <span>Daily Habits</span>
+
+            </a>
+
+        </nav>
+
+
+        <!-- SIDEBAR BOTTOM -->
+        <div class="sidebar-bottom">
+
+            <a href="#settings" class="nav-item" data-section="settings">
+
+                <span class="nav-icon">
+                    <i class="ri-settings-3-line"></i>
+                </span>
+
+                <span>Settings</span>
+
+            </a>
+
+
+            <button type="button" class="logout-btn" id="logoutBtn">
+
+                <span class="nav-icon">
+                    <i class="ri-logout-box-r-line"></i>
+                </span>
+
+                <span>Logout</span>
+
+            </button>
+
+
+            <!-- USER -->
+            <div class="sidebar-user">
+
+                <div class="user-avatar" id="sidebarAvatar">
+                    <span id="sidebarInitial">U</span>
+                </div>
+
+                <div class="sidebar-user-info">
+
+                    <strong id="sidebarName">
+                        Loading...
+                    </strong>
+
+                    <span>Personal Member</span>
+
+                </div>
+
+                <i class="ri-more-2-fill"></i>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button
+                    type="button"
+                    class="mobile-menu-btn"
+                    id="mobileMenuBtn"
+                    aria-label="Open menu"
+                >
+                    <i class="ri-menu-4-line"></i>
+                </button>
+
+
+                <div>
+
+                    <span class="topbar-date">
+                        <i class="ri-calendar-line"></i>
+
+                        <span id="currentDate">
+                            Today
+                        </span>
+                    </span>
+
+                    <h1 id="greetingTitle">
+                        Good evening
+                    </h1>
+
+                </div>
+
+            </div>
+
+
+            <div class="topbar-actions">
+
+                <button
+                    type="button"
+                    class="icon-btn"
+                    id="searchBtn"
+                    aria-label="Search"
+                >
+                    <i class="ri-search-line"></i>
+                </button>
+
+
+                <button
+                    type="button"
+                    class="icon-btn notification-btn"
+                    id="notificationBtn"
+                    aria-label="Notifications"
+                >
+
+                    <i class="ri-notification-3-line"></i>
+
+                    <span class="notification-dot"></span>
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="icon-btn theme-toggle"
+                    id="themeToggle"
+                    aria-label="Toggle theme"
+                >
+
+                    <i
+                        class="ri-sun-line"
+                        id="themeIcon"
+                    ></i>
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="topbar-profile"
+                    id="profileBtn"
+                >
+
+                    <div class="profile-avatar" id="profileAvatar">
+                        <span id="profileInitial">U</span>
+                    </div>
+
+                    <div class="profile-info">
+
+                        <strong id="profileName">
+                            User
+                        </strong>
+
+                        <span>
+                            View profile
+                        </span>
+
+                    </div>
+
+                    <i class="ri-arrow-down-s-line"></i>
+
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- DASHBOARD CONTENT -->
+        <div class="dashboard-content">
+
+            <!-- HERO -->
+            <section class="welcome-hero" id="dashboard">
+
+                <div class="hero-content">
+
+                    <div class="hero-badge">
+                        <span class="pulse-dot"></span>
+                        AI COACH ONLINE
+                    </div>
+
+                    <h2>
+                        Your fitness journey
+                        <span>starts here.</span>
+                    </h2>
+
+                    <p>
+                        Stay consistent, track your progress,
+                        and let your AI coach guide you
+                        toward your goals.
+                    </p>
+
+
+                    <div class="hero-actions">
+
+                        <button
+                            type="button"
+                            class="primary-btn"
+                            id="startWorkoutBtn"
+                        >
+                            <i class="ri-play-circle-fill"></i>
+                            Start Today's Workout
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="secondary-btn"
+                            id="askCoachBtn"
+                        >
+                            <i class="ri-sparkling-2-line"></i>
+                            Ask AI Coach
+                        </button>
+
+                    </div>
+
+
+                    <div class="hero-meta">
+
+                        <span>
+                            <i class="ri-shield-check-line"></i>
+                            Personalized for you
+                        </span>
+
+                        <span>
+                            <i class="ri-refresh-line"></i>
+                            AI updates weekly
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- HERO VISUAL -->
+                <div class="hero-visual" aria-hidden="true">
+
+                    <div class="energy-ring ring-a"></div>
+                    <div class="energy-ring ring-b"></div>
+                    <div class="energy-ring ring-c"></div>
+
+
+                    <div class="fitness-orb">
+
+                        <div class="orb-inner">
+                            <i class="ri-heart-pulse-fill"></i>
+                        </div>
+
+                        <span class="orb-light"></span>
+
+                    </div>
+
+
+                    <div class="floating-stat stat-float-one">
+
+                        <i class="ri-fire-fill"></i>
+
+                        <div>
+                            <strong id="heroStreak">0</strong>
+                            <span>day streak</span>
+                        </div>
+
+                    </div>
+
+
+                    <div class="floating-stat stat-float-two">
+
+                        <i class="ri-trophy-fill"></i>
+
+                        <div>
+                            <strong id="heroFitnessScore">0</strong>
+                            <span>fitness score</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- STATS -->
+            <section class="stats-grid">
+
+                <article class="metric-card">
+
+                    <div class="metric-top">
+
+                        <div class="metric-icon purple">
+                            <i class="ri-scales-3-line"></i>
+                        </div>
+
+                        <span class="metric-change positive">
+                            <i class="ri-arrow-down-line"></i>
+
+                            <span id="weightChange">
+                                --
+                            </span>
+
+                        </span>
+
+                    </div>
+
+                    <span class="metric-label">
+                        CURRENT WEIGHT
+                    </span>
+
+                    <div class="metric-value">
+
+                        <strong id="weightValue">
+                            --
+                        </strong>
+
+                        <span>kg</span>
+
+                    </div>
+
+                    <div class="metric-footer">
+
+                        <span>Goal</span>
+
+                        <strong id="weightGoal">
+                            --
+                        </strong>
+
+                    </div>
+
+                </article>
+
+
+                <article class="metric-card">
+
+                    <div class="metric-top">
+
+                        <div class="metric-icon green">
+                            <i class="ri-body-scan-line"></i>
+                        </div>
+
+                        <span class="metric-status">
+                            Healthy range
+                        </span>
+
+                    </div>
+
+                    <span class="metric-label">
+                        ESTIMATED BMI
+                    </span>
+
+                    <div class="metric-value">
+
+                        <strong id="bmiValue">
+                            --
+                        </strong>
+
+                    </div>
+
+                    <div class="metric-progress">
+
+                        <span
+                            id="bmiProgress"
+                            style="width: 0%"
+                        ></span>
+
+                    </div>
+
+                </article>
+
+
+                <article class="metric-card">
+
+                    <div class="metric-top">
+
+                        <div class="metric-icon orange">
+                            <i class="ri-fire-line"></i>
+                        </div>
+
+                        <span class="metric-change">
+                            Daily target
+                        </span>
+
+                    </div>
+
+                    <span class="metric-label">
+                        CALORIES
+                    </span>
+
+                    <div class="metric-value">
+
+                        <strong id="caloriesValue">
+                            --
+                        </strong>
+
+                        <span>kcal</span>
+
+                    </div>
+
+                    <div class="metric-footer">
+
+                        <span>Consumed</span>
+
+                        <strong id="caloriesConsumed">
+                            0 kcal
+                        </strong>
+
+                    </div>
+
+                </article>
+
+
+                <article class="metric-card streak-card">
+
+                    <div class="metric-top">
+
+                        <div class="metric-icon red">
+                            <i class="ri-flashlight-line"></i>
+                        </div>
+
+                        <span class="streak-badge">
+                            ON FIRE
+                        </span>
+
+                    </div>
+
+                    <span class="metric-label">
+                        CURRENT STREAK
+                    </span>
+
+                    <div class="metric-value">
+
+                        <strong id="streakValue">
+                            0
+                        </strong>
+
+                        <span>days</span>
+
+                    </div>
+
+                    <div class="streak-dots">
+                        <span class="done"></span>
+                        <span class="done"></span>
+                        <span class="done"></span>
+                        <span class="done"></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+
+                </article>
+
+            </section>
+
+
+            <!-- WORKOUT + HABITS -->
+            <div class="dashboard-grid">
+
+                <section
+                    class="panel today-panel"
+                    id="workout"
+                >
+
+                    <div class="panel-header">
+
+                        <div>
+
+                            <span class="panel-eyebrow">
+                                TODAY'S PLAN
+                            </span>
+
+                            <h2>
+                                Keep moving forward
+                            </h2>
+
+                        </div>
+
+                        <button
+                            type="button"
+                            class="more-btn"
+                            aria-label="More options"
+                        >
+                            <i class="ri-more-2-fill"></i>
+                        </button>
+
+                    </div>
+
+
+                    <div class="workout-card-main">
+
+                        <div class="workout-visual">
+
+                            <div class="workout-glow"></div>
+
+                            <i class="ri-run-line"></i>
+
+                        </div>
+
+
+                        <div class="workout-details">
+
+                            <span class="workout-tag">
+                                AI RECOMMENDED
+                            </span>
+
+                            <h3 id="workoutTitle">
+                                Full Body Strength
+                            </h3>
+
+                            <p id="workoutDescription">
+                                A balanced session designed
+                                around your current fitness goal.
+                            </p>
+
+
+                            <div class="workout-meta">
+
+                                <span>
+                                    <i class="ri-time-line"></i>
+
+                                    <strong id="workoutDuration">
+                                        35
+                                    </strong>
+
+                                    min
+                                </span>
+
+                                <span>
+                                    <i class="ri-bar-chart-line"></i>
+                                    Moderate
+                                </span>
+
+                                <span>
+                                    <i class="ri-fire-line"></i>
+
+                                    <strong id="workoutCalories">
+                                        280
+                                    </strong>
+
+                                    kcal
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <button
+                            type="button"
+                            class="play-workout"
+                            id="playWorkout"
+                            aria-label="Start workout"
+                        >
+                            <i class="ri-play-fill"></i>
+                        </button>
+
+                    </div>
+
+
+                    <div class="plan-progress">
+
+                        <div class="plan-progress-header">
+
+                            <span>
+                                Today's completion
+                            </span>
+
+                            <strong id="workoutProgressText">
+                                0%
+                            </strong>
+
+                        </div>
+
+                        <div class="plan-progress-track">
+
+                            <span
+                                id="workoutProgressBar"
+                                style="width: 0%"
+                            ></span>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- HABITS -->
+                <section
+                    class="panel habits-panel"
+                    id="habits"
+                >
+
+                    <div class="panel-header">
+
+                        <div>
+
+                            <span class="panel-eyebrow">
+                                DAILY HABITS
+                            </span>
+
+                            <h2>
+                                Today's checklist
+                            </h2>
+
+                        </div>
+
+                        <span
+                            class="habit-count"
+                            id="habitCount"
+                        >
+                            0 / 4
+                        </span>
+
+                    </div>
+
+
+                    <div class="habit-list">
+
+                        <label class="habit-item">
+
+                            <input
+                                type="checkbox"
+                                class="habit-checkbox"
+                                data-habit="meal"
+                            >
+
+                            <span class="custom-checkbox">
+                                <i class="ri-check-line"></i>
+                            </span>
+
+                            <span class="habit-icon meal">
+                                <i class="ri-restaurant-line"></i>
+                            </span>
+
+                            <span class="habit-info">
+
+                                <strong>
+                                    Follow meal plan
+                                </strong>
+
+                                <small>
+                                    Stay within your calorie target
+                                </small>
+
+                            </span>
+
+                            <span class="habit-value">
+                                +20
+                            </span>
+
+                        </label>
+
+
+                        <label class="habit-item">
+
+                            <input
+                                type="checkbox"
+                                class="habit-checkbox"
+                                data-habit="water"
+                            >
+
+                            <span class="custom-checkbox">
+                                <i class="ri-check-line"></i>
+                            </span>
+
+                            <span class="habit-icon water">
+                                <i class="ri-drop-line"></i>
+                            </span>
+
+                            <span class="habit-info">
+
+                                <strong>
+                                    Drink enough water
+                                </strong>
+
+                                <small>
+                                    Target: 2.5L today
+                                </small>
+
+                            </span>
+
+                            <span class="habit-value">
+                                +15
+                            </span>
+
+                        </label>
+
+
+                        <label class="habit-item">
+
+                            <input
+                                type="checkbox"
+                                class="habit-checkbox"
+                                data-habit="workout"
+                            >
+
+                            <span class="custom-checkbox">
+                                <i class="ri-check-line"></i>
+                            </span>
+
+                            <span class="habit-icon workout">
+                                <i class="ri-heart-pulse-line"></i>
+                            </span>
+
+                            <span class="habit-info">
+
+                                <strong>
+                                    Complete workout
+                                </strong>
+
+                                <small>
+                                    Finish today's session
+                                </small>
+
+                            </span>
+
+                            <span class="habit-value">
+                                +30
+                            </span>
+
+                        </label>
+
+
+                        <label class="habit-item">
+
+                            <input
+                                type="checkbox"
+                                class="habit-checkbox"
+                                data-habit="sleep"
+                            >
+
+                            <span class="custom-checkbox">
+                                <i class="ri-check-line"></i>
+                            </span>
+
+                            <span class="habit-icon sleep">
+                                <i class="ri-zzz-line"></i>
+                            </span>
+
+                            <span class="habit-info">
+
+                                <strong>
+                                    Sleep 7–9 hours
+                                </strong>
+
+                                <small>
+                                    Recovery is part of progress
+                                </small>
+
+                            </span>
+
+                            <span class="habit-value">
+                                +20
+                            </span>
+
+                        </label>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+
+            <!-- NUTRITION + PROGRESS -->
+            <div class="dashboard-grid two-column">
+
+                <section
+                    class="panel nutrition-panel"
+                    id="nutrition"
+                >
+
+                    <div class="panel-header">
+
+                        <div>
+
+                            <span class="panel-eyebrow">
+                                NUTRITION
+                            </span>
+
+                            <h2>
+                                Today's nutrition
+                            </h2>
+
+                        </div>
+
+                        <button
+                            type="button"
+                            class="text-btn"
+                            id="viewMealPlan"
+                        >
+                            View plan
+                            <i class="ri-arrow-right-line"></i>
+                        </button>
+
+                    </div>
+
+
+                    <div class="nutrition-summary">
+
+                        <div class="calorie-circle">
+
+                            <div class="circle-inner">
+
+                                <strong id="calorieRemaining">
+                                    --
+                                </strong>
+
+                                <span>
+                                    kcal left
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="macro-list">
+
+                            <div class="macro-row">
+
+                                <div class="macro-name">
+                                    <span class="macro-dot protein"></span>
+                                    <span>Protein</span>
+                                </div>
+
+                                <strong id="proteinValue">
+                                    0g
+                                </strong>
+
+                                <div class="macro-bar">
+
+                                    <span
+                                        id="proteinBar"
+                                        style="width: 0%"
+                                    ></span>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="macro-row">
+
+                                <div class="macro-name">
+                                    <span class="macro-dot carbs"></span>
+                                    <span>Carbs</span>
+                                </div>
+
+                                <strong id="carbsValue">
+                                    0g
+                                </strong>
+
+                                <div class="macro-bar">
+
+                                    <span
+                                        id="carbsBar"
+                                        style="width: 0%"
+                                    ></span>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="macro-row">
+
+                                <div class="macro-name">
+                                    <span class="macro-dot fats"></span>
+                                    <span>Fats</span>
+                                </div>
+
+                                <strong id="fatsValue">
+                                    0g
+                                </strong>
+
+                                <div class="macro-bar">
+
+                                    <span
+                                        id="fatsBar"
+                                        style="width: 0%"
+                                    ></span>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- WEEKLY PROGRESS -->
+                <section
+                    class="panel progress-panel"
+                    id="progress"
+                >
+
+                    <div class="panel-header">
+
+                        <div>
+
+                            <span class="panel-eyebrow">
+                                PROGRESS
+                            </span>
+
+                            <h2>
+                                Weekly consistency
+                            </h2>
+
+                        </div>
+
+                        <button
+                            type="button"
+                            class="text-btn"
+                            id="fullProgressBtn"
+                        >
+                            Details
+                            <i class="ri-arrow-right-line"></i>
+                        </button>
+
+                    </div>
+
+
+                    <div class="weekly-chart">
+
+                        <div class="chart-y-axis">
+                            <span>100</span>
+                            <span>75</span>
+                            <span>50</span>
+                            <span>25</span>
+                            <span>0</span>
+                        </div>
+
+
+                        <div class="chart-area">
+
+                            <div class="chart-lines">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+
+
+                            <div class="chart-bars">
+
+                                <div class="chart-day" data-day="Mon">
+                                    <span
+                                        class="chart-bar"
+                                        style="height: 55%"
+                                    ></span>
+                                </div>
+
+                                <div class="chart-day" data-day="Tue">
+                                    <span
+                                        class="chart-bar"
+                                        style="height: 72%"
+                                    ></span>
+                                </div>
+
+                                <div class="chart-day" data-day="Wed">
+                                    <span
+                                        class="chart-bar"
+                                        style="height: 45%"
+                                    ></span>
+                                </div>
+
+                                <div class="chart-day" data-day="Thu">
+                                    <span
+                                        class="chart-bar"
+                                        style="height: 88%"
+                                    ></span>
+                                </div>
+
+                                <div class="chart-day" data-day="Fri">
+                                    <span
+                                        class="chart-bar"
+                                        style="height: 65%"
+                                    ></span>
+                                </div>
+
+                                <div class="chart-day" data-day="Sat">
+                                    <span
+                                        class="chart-bar"
+                                        style="height: 38%"
+                                    ></span>
+                                </div>
+
+                                <div class="chart-day today" data-day="Sun">
+                                    <span
+                                        class="chart-bar"
+                                        style="height: 76%"
+                                    ></span>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+
+            <!-- BODY ANALYSIS -->
+            <section
+                class="panel body-analysis-panel"
+                id="body-analysis"
+            >
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <span class="panel-eyebrow">
+                            COMPUTER VISION
+                        </span>
+
+                        <h2>
+                            AI Body Analysis
+                        </h2>
+
+                        <p class="panel-description">
+                            Upload your progress photos and
+                            let FitAI analyze your posture,
+                            body landmarks and progress.
+                        </p>
+
+                    </div>
+
+                    <span class="ai-status">
+                        <span></span>
+                        AI READY
+                    </span>
+
+                </div>
+
+
+                <div class="analysis-content">
+
+                    <div class="analysis-preview">
+
+                        <div class="analysis-scan">
+
+                            <div class="scan-line"></div>
+
+                            <i class="ri-body-scan-line"></i>
+
+                            <span>
+                                BODY SCAN
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="analysis-info">
+
+                        <div class="analysis-features">
+
+                            <div>
+                                <i class="ri-focus-3-line"></i>
+                                <span>Posture detection</span>
+                            </div>
+
+                            <div>
+                                <i class="ri-node-tree"></i>
+                                <span>Body landmarks</span>
+                            </div>
+
+                            <div>
+                                <i class="ri-calculator-line"></i>
+                                <span>Estimated BMI</span>
+                            </div>
+
+                        </div>
+
+
+                        <button
+                            type="button"
+                            class="primary-btn"
+                            id="bodyAnalysisBtn"
+                        >
+                            <i class="ri-camera-3-line"></i>
+                            Start Body Analysis
+                        </button>
+
+
+                        <small class="privacy-note">
+                            <i class="ri-lock-line"></i>
+                            Your images remain private and
+                            are used only for your analysis.
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- AI COACH -->
+            <section
+                class="ai-coach-panel"
+                id="ai-coach"
+            >
+
+                <div class="ai-coach-glow"></div>
+
+                <div class="ai-coach-content">
+
+                    <div class="ai-coach-icon">
+
+                        <div class="ai-core">
+                            <i class="ri-sparkling-2-fill"></i>
+                        </div>
+
+                        <span class="ai-pulse"></span>
+
+                    </div>
+
+
+                    <div class="ai-coach-text">
+
+                        <span class="panel-eyebrow">
+                            FITAI INTELLIGENCE
+                        </span>
+
+                        <h2>
+                            Your AI coach is ready.
+                        </h2>
+
+                        <p>
+                            Ask questions about your workout,
+                            nutrition, recovery or progress.
+                            Your answers are personalized using
+                            your fitness profile.
+                        </p>
+
+                    </div>
+
+
+                    <button
+                        type="button"
+                        class="ai-chat-btn"
+                        id="openChatBtn"
+                    >
+
+                        <span>
+                            Talk to AI Coach
+                        </span>
+
+                        <i class="ri-arrow-right-up-line"></i>
+
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- FITNESS SCORE -->
+            <section class="score-section">
+
+                <div class="score-card">
+
+                    <div class="score-info">
+
+                        <span class="panel-eyebrow">
+                            OVERALL PERFORMANCE
+                        </span>
+
+                        <h2>
+                            Your Fitness Score
+                        </h2>
+
+                        <p>
+                            Based on consistency, activity,
+                            nutrition and recovery.
+                        </p>
+
+                    </div>
+
+
+                    <div class="score-ring">
+
+                        <svg
+                            viewBox="0 0 120 120"
+                            aria-hidden="true"
+                        >
+
+                            <circle
+                                class="score-track"
+                                cx="60"
+                                cy="60"
+                                r="48"
+                            ></circle>
+
+                            <circle
+                                class="score-progress"
+                                id="scoreProgress"
+                                cx="60"
+                                cy="60"
+                                r="48"
+                            ></circle>
+
+                        </svg>
+
+
+                        <div class="score-number">
+
+                            <strong id="fitnessScore">
+                                0
+                            </strong>
+
+                            <span>/ 100</span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="score-status">
+
+                        <span class="score-status-icon">
+                            <i class="ri-arrow-up-line"></i>
+                        </span>
+
+                        <div>
+
+                            <strong>
+                                Keep it going!
+                            </strong>
+
+                            <span>
+                                Consistency is your superpower.
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+<!-- =========================================================
+     AI COACH CHAT MODAL
+========================================================= -->
+
+<div class="chat-modal" id="chatModal">
+
+    <div class="chat-container">
+
+        <!-- CHAT HEADER -->
+        <div class="chat-header">
+
+            <div class="chat-header-info">
+
+                <div class="chat-ai-avatar">
+                    <i class="ri-sparkling-2-fill"></i>
+                </div>
+
+                <div>
+                    <strong>FitAI Coach</strong>
+
+                    <span>
+                        <span class="online-dot"></span>
+                        AI Coach Online
+                    </span>
+                </div>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="chat-close-btn"
+                id="closeChatBtn"
+                aria-label="Close AI Coach"
+            >
+                <i class="ri-close-line"></i>
+            </button>
+
+        </div>
+
+
+        <!-- CHAT MESSAGES -->
+        <div
+            class="chat-messages"
+            id="chatMessages"
+        ></div>
+
+
+        <!-- CHAT INPUT -->
+        <div class="chat-input-area">
+
+            <textarea
+                id="chatInput"
+                rows="1"
+                placeholder="Ask your AI fitness coach..."
+                autocomplete="off"
+            ></textarea>
+
+
+            <button
+                type="button"
+                id="sendChatBtn"
+                class="chat-send-btn"
+                aria-label="Send message"
+            >
+                <i class="ri-send-plane-fill"></i>
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- MOBILE OVERLAY -->
+<div
+    class="mobile-overlay"
+    id="mobileOverlay"
+></div>
+
+
+<!-- TOASTIFY JS -->
+<script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+
+
+<!-- FIREBASE -->
+<script src="https://www.gstatic.com/firebasejs/12.16.0/firebase-app-compat.js"></script>
+
+<script src="https://www.gstatic.com/firebasejs/12.16.0/firebase-auth-compat.js"></script>
+
+<script src="https://www.gstatic.com/firebasejs/12.16.0/firebase-database-compat.js"></script>
+
+
+<!-- FIREBASE CONFIG -->
+<script>
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyBp7OOtqEEgGwDWGdULCqZ-cl19Z9i95wQ",
+        authDomain: "hackathon-project-ba2ab.firebaseapp.com",
+        projectId: "hackathon-project-ba2ab",
+        storageBucket: "hackathon-project-ba2ab.firebasestorage.app",
+        messagingSenderId: "24364959497",
+        appId: "1:24364959497:web:c8e3e3bba96b2a95dc35d8"
+    };
+
+    if (
+        typeof firebase !== "undefined" &&
+        firebase.apps &&
+        firebase.apps.length === 0
+    ) {
+        firebase.initializeApp(firebaseConfig);
+    }
+
+</script>
+
+
+<!-- DASHBOARD JS -->
+<script src="./dashboard.js"></script>
+<script src="./aicoach.js"></script>
+
+</body>
+</html>

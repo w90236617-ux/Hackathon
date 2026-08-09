@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>AI Fitness Coach | Login</title>
+
+
+    <!-- Toastify -->
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css"
+    >
+
+
+    <!-- Remix Icons -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css"
+        rel="stylesheet"
+    >
+
+
+    <!-- Login CSS -->
+    <link rel="stylesheet" href="./login.css">
+
+</head>
+
+
+<body>
+
+
+    <!-- Background -->
+    <div class="background">
+
+        <span class="orb orb-one"></span>
+
+        <span class="orb orb-two"></span>
+
+        <span class="orb orb-three"></span>
+
+    </div>
+
+
+    <main class="auth-container">
+
+
+        <!-- Left Section -->
+        <section class="brand-section">
+
+
+            <div class="brand-logo">
+
+                <div class="logo-icon">
+
+                    <i class="ri-heart-pulse-line"></i>
+
+                </div>
+
+                <span>
+                    Fit<span>AI</span>
+                </span>
+
+            </div>
+
+
+            <div class="brand-content">
+
+
+                <span class="badge">
+
+                    <i class="ri-sparkling-2-fill"></i>
+
+                    YOUR AI FITNESS PARTNER
+
+                </span>
+
+
+                <h1>
+
+                    Your journey.
+                    <span>Your progress.</span>
+
+                </h1>
+
+
+                <p>
+
+                    Continue your personalized fitness journey
+                    with AI-powered workouts, nutrition and
+                    intelligent progress tracking.
+
+                </p>
+
+
+            </div>
+
+
+            <!-- Stats -->
+            <div class="stats">
+
+
+                <div class="stat">
+
+                    <strong>AI</strong>
+
+                    <span>Personal Coach</span>
+
+                </div>
+
+
+                <div class="stat">
+
+                    <strong>24/7</strong>
+
+                    <span>Guidance</span>
+
+                </div>
+
+
+                <div class="stat">
+
+                    <strong>∞</strong>
+
+                    <span>Possibilities</span>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- Quote -->
+            <div class="quote">
+
+                <i class="ri-double-quotes-l"></i>
+
+                <p>
+                    Small steps every day create
+                    extraordinary results.
+                </p>
+
+            </div>
+
+
+        </section>
+
+
+        <!-- Login Section -->
+        <section class="auth-section">
+
+
+            <div class="auth-card">
+
+
+                <!-- Mobile Logo -->
+                <div class="mobile-logo">
+
+                    <div class="logo-icon">
+
+                        <i class="ri-heart-pulse-line"></i>
+
+                    </div>
+
+                    <span>
+                        Fit<span>AI</span>
+                    </span>
+
+                </div>
+
+
+                <!-- Header -->
+                <div class="auth-header">
+
+                    <span class="small-title">
+                        WELCOME BACK
+                    </span>
+
+                    <h2>Sign in to FitAI</h2>
+
+                    <p>
+                        Pick up where you left off and
+                        keep your progress moving.
+                    </p>
+
+                </div>
+
+
+                <!-- Login Form -->
+                <form id="loginForm">
+
+
+                    <!-- Email -->
+                    <div class="input-group">
+
+                        <label for="email">
+                            Email Address
+                        </label>
+
+
+                        <div class="input-wrapper">
+
+                            <i class="ri-mail-line"></i>
+
+
+                            <input
+                                type="email"
+                                id="email"
+                                placeholder="you@example.com"
+                                autocomplete="email"
+                            >
+
+                        </div>
+
+
+                        <small
+                            class="input-error"
+                            id="emailError"
+                        ></small>
+
+                    </div>
+
+
+                    <!-- Password -->
+                    <div class="input-group">
+
+                        <div class="password-label">
+
+                            <label for="password">
+                                Password
+                            </label>
+
+                            <button
+                                type="button"
+                                id="forgotPassword"
+                            >
+                                Forgot password?
+                            </button>
+
+                        </div>
+
+
+                        <div class="input-wrapper">
+
+                            <i class="ri-lock-line"></i>
+
+
+                            <input
+                                type="password"
+                                id="password"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                            >
+
+
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                id="passwordToggle"
+                            >
+
+                                <i class="ri-eye-line"></i>
+
+                            </button>
+
+                        </div>
+
+
+                        <small
+                            class="input-error"
+                            id="passwordError"
+                        ></small>
+
+                    </div>
+
+
+                    <!-- Remember -->
+                    <label class="remember">
+
+                        <input
+                            type="checkbox"
+                            id="remember"
+                        >
+
+                        <span class="checkmark">
+
+                            <i class="ri-check-line"></i>
+
+                        </span>
+
+                        Keep me signed in
+
+                    </label>
+
+
+                    <!-- Login -->
+                    <button
+                        type="submit"
+                        class="primary-btn"
+                        id="loginBtn"
+                    >
+
+                        <span class="btn-text">
+                            Sign In
+                        </span>
+
+
+                        <span class="btn-loader">
+
+                            <i class="ri-loader-4-line"></i>
+
+                        </span>
+
+
+                        <i
+                            class="ri-arrow-right-line btn-arrow"
+                        ></i>
+
+                    </button>
+
+
+                </form>
+
+
+                <!-- Divider -->
+                <div class="divider">
+
+                    <span>OR CONTINUE WITH</span>
+
+                </div>
+
+
+                <!-- Google -->
+                <button
+                    type="button"
+                    class="google-btn"
+                    id="googleLogin"
+                >
+
+                    <span class="google-icon">
+                        G
+                    </span>
+
+                    Continue with Google
+
+                </button>
+
+
+                <!-- Signup -->
+                <p class="switch-text">
+
+                    Don't have an account?
+
+                    <a href="./signup.html">
+
+                        Create account
+
+                        <i class="ri-arrow-right-up-line"></i>
+
+                    </a>
+
+                </p>
+
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Toastify -->
+    <script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+
+
+    <!-- Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/12.16.0/firebase-app-compat.js"></script>
+
+    <script src="https://www.gstatic.com/firebasejs/12.16.0/firebase-auth-compat.js"></script>
+
+    <script src="https://www.gstatic.com/firebasejs/12.16.0/firebase-database-compat.js"></script>
+
+
+    <!-- Firebase Config -->
+    <script>
+const firebaseConfig = {
+
+            apiKey: "AIzaSyBp7OOtqEEgGwDWGdULCqZ-cl19Z9i95wQ",
+
+            authDomain:
+                "hackathon-project-ba2ab.firebaseapp.com",
+
+            projectId:
+                "hackathon-project-ba2ab",
+
+            storageBucket:
+                "hackathon-project-ba2ab.firebasestorage.app",
+
+            messagingSenderId:
+                "24364959497",
+
+            appId:
+                "1:24364959497:web:c8e3e3bba96b2a95dc35d8"
+        };
+
+
+
+        firebase.initializeApp(firebaseConfig);
+
+    </script>
+
+
+    <!-- Login JS -->
+    <script src="./login.js"></script>
+
+</body>
+
+</html>

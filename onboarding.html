@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+
+<html lang="en" data-theme="dark">
+
+<head>
+
+```
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+>
+
+<title>FitAI | Personal Setup</title>
+
+<!-- Remix Icons -->
+<link
+    href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css"
+    rel="stylesheet"
+>
+
+<!-- Toastify -->
+<link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css"
+>
+
+<!-- Onboarding CSS -->
+<link
+    rel="stylesheet"
+    href="./onboarding.css"
+>
+```
+
+</head>
+
+<body>
+
+```
+<!-- =========================================
+     ANIMATED BACKGROUND
+========================================== -->
+
+<div class="background">
+
+    <div class="grid-overlay"></div>
+
+    <span class="glow glow-one"></span>
+
+    <span class="glow glow-two"></span>
+
+    <span class="glow glow-three"></span>
+
+    <span class="floating-particle particle-one"></span>
+
+    <span class="floating-particle particle-two"></span>
+
+    <span class="floating-particle particle-three"></span>
+
+    <span class="floating-particle particle-four"></span>
+
+</div>
+
+
+<!-- =========================================
+     TOP NAVBAR
+========================================== -->
+
+<header class="topbar">
+
+    <a
+        href="#"
+        class="brand"
+    >
+
+        <div class="brand-icon">
+
+            <i class="ri-heart-pulse-line"></i>
+
+        </div>
+
+        <span>
+            Fit<span>AI</span>
+        </span>
+
+    </a>
+
+
+    <div class="topbar-right">
+
+        <div class="step-counter">
+
+            <span id="currentStep">01</span>
+
+            <span class="counter-divider">/</span>
+
+            <span>05</span>
+
+        </div>
+
+
+        <!-- Theme Toggle -->
+
+        <button
+            type="button"
+            class="theme-toggle"
+            id="themeToggle"
+            aria-label="Toggle theme"
+        >
+
+            <i
+                class="ri-moon-line"
+                id="themeIcon"
+            ></i>
+
+        </button>
+
+    </div>
+
+</header>
+
+
+
+<!-- =========================================
+     MAIN
+========================================== -->
+
+<main class="onboarding-container">
+
+
+    <!-- =====================================
+         PROGRESS AREA
+    ====================================== -->
+
+    <div class="progress-area">
+
+        <div class="progress-info">
+
+            <div>
+
+                <span class="progress-label">
+                    PERSONALIZATION
+                </span>
+
+                <h2 id="stepTitle">
+                    Let's get to know you
+                </h2>
+
+            </div>
+
+
+            <span
+                class="progress-percent"
+                id="progressPercent"
+            >
+                20%
+            </span>
+
+        </div>
+
+
+        <div class="progress-track">
+
+            <div
+                class="progress-bar"
+                id="progressBar"
+            ></div>
+
+        </div>
+
+
+        <div class="step-dots">
+
+            <span
+                class="step-dot active"
+                data-step="1"
+            ></span>
+
+            <span
+                class="step-dot"
+                data-step="2"
+            ></span>
+
+            <span
+                class="step-dot"
+                data-step="3"
+            ></span>
+
+            <span
+                class="step-dot"
+                data-step="4"
+            ></span>
+
+            <span
+                class="step-dot"
+                data-step="5"
+            ></span>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================
+         ONBOARDING CARD
+    ====================================== -->
+
+    <section class="onboarding-card">
+
+
+        <!-- Decorative Elements -->
+
+        <div class="card-glow"></div>
+
+        <div class="card-shine"></div>
+
+
+        <!-- =================================
+             STEP 1
+        ================================== -->
+
+        <div
+            class="step active"
+            data-step="1"
+        >
+
+            <div class="step-icon">
+
+                <i class="ri-user-smile-line"></i>
+
+            </div>
+
+
+            <div class="step-heading">
+
+                <span class="step-number">
+                    STEP 01
+                </span>
+
+                <h1>
+                    Let's get to know you
+                </h1>
+
+                <p>
+                    Tell us a little about yourself so
+                    FitAI can personalize your experience.
+                </p>
+
+            </div>
+
+
+            <div class="form-grid">
+
+
+                <!-- Name -->
+
+                <div class="input-group full-width">
+
+                    <label for="fullName">
+                        Full Name
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <i class="ri-user-3-line"></i>
+
+                        <input
+                            type="text"
+                            id="fullName"
+                            placeholder="Enter your name"
+                            autocomplete="name"
+                        >
+
+                    </div>
+
+                    <small
+                        class="error-message"
+                        id="nameError"
+                    ></small>
+
+                </div>
+
+
+                <!-- Age -->
+
+                <div class="input-group">
+
+                    <label for="age">
+                        Age
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <i class="ri-calendar-line"></i>
+
+                        <input
+                            type="number"
+                            id="age"
+                            placeholder="e.g. 22"
+                            min="13"
+                            max="100"
+                        >
+
+                        <span class="input-suffix">
+                            years
+                        </span>
+
+                    </div>
+
+                    <small
+                        class="error-message"
+                        id="ageError"
+                    ></small>
+
+                </div>
+
+
+                <!-- Gender -->
+
+                <div class="input-group">
+
+                    <label>
+                        Gender
+                    </label>
+
+                    <div class="gender-options">
+
+
+                        <button
+                            type="button"
+                            class="gender-option"
+                            data-gender="male"
+                        >
+
+                            <i class="ri-men-line"></i>
+
+                            <span>Male</span>
+
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="gender-option"
+                            data-gender="female"
+                        >
+
+                            <i class="ri-women-line"></i>
+
+                            <span>Female</span>
+
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="gender-option"
+                            data-gender="other"
+                        >
+
+                            <i class="ri-user-line"></i>
+
+                            <span>Other</span>
+
+                        </button>
+
+
+                    </div>
+
+                    <small
+                        class="error-message"
+                        id="genderError"
+                    ></small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================
+             STEP 2
+        ================================== -->
+
+        <div
+            class="step"
+            data-step="2"
+        >
+
+            <div class="step-icon">
+
+                <i class="ri-body-scan-line"></i>
+
+            </div>
+
+
+            <div class="step-heading">
+
+                <span class="step-number">
+                    STEP 02
+                </span>
+
+                <h1>
+                    Your body stats
+                </h1>
+
+                <p>
+                    These measurements help us estimate
+                    your starting point and personalize your plan.
+                </p>
+
+            </div>
+
+
+            <div class="stats-grid">
+
+
+                <!-- Height -->
+
+                <div class="stat-input">
+
+                    <div class="stat-icon">
+
+                        <i class="ri-ruler-line"></i>
+
+                    </div>
+
+                    <div class="stat-content">
+
+                        <label for="height">
+                            Height
+                        </label>
+
+                        <div class="number-input">
+
+                            <input
+                                type="number"
+                                id="height"
+                                placeholder="175"
+                                min="80"
+                                max="250"
+                            >
+
+                            <span>cm</span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Weight -->
+
+                <div class="stat-input">
+
+                    <div class="stat-icon">
+
+                        <i class="ri-scales-3-line"></i>
+
+                    </div>
+
+                    <div class="stat-content">
+
+                        <label for="weight">
+                            Current Weight
+                        </label>
+
+                        <div class="number-input">
+
+                            <input
+                                type="number"
+                                id="weight"
+                                placeholder="70"
+                                min="20"
+                                max="300"
+                                step="0.1"
+                            >
+
+                            <span>kg</span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Activity -->
+
+                <div class="activity-box full-width">
+
+                    <div class="activity-header">
+
+                        <div>
+
+                            <label>
+                                Daily Activity Level
+                            </label>
+
+                            <p>
+                                How active are you currently?
+                            </p>
+
+                        </div>
+
+                        <i class="ri-run-line"></i>
+
+                    </div>
+
+
+                    <div class="activity-options">
+
+
+                        <button
+                            type="button"
+                            class="activity-option"
+                            data-activity="sedentary"
+                        >
+
+                            <strong>
+                                🪑
+                            </strong>
+
+                            <span>
+                                Sedentary
+                            </span>
+
+                            <small>
+                                Little exercise
+                            </small>
+
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="activity-option"
+                            data-activity="light"
+                        >
+
+                            <strong>
+                                🚶
+                            </strong>
+
+                            <span>
+                                Light
+                            </span>
+
+                            <small>
+                                1–3 days/week
+                            </small>
+
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="activity-option"
+                            data-activity="moderate"
+                        >
+
+                            <strong>
+                                🏃
+                            </strong>
+
+                            <span>
+                                Moderate
+                            </span>
+
+                            <small>
+                                3–5 days/week
+                            </small>
+
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="activity-option"
+                            data-activity="active"
+                        >
+
+                            <strong>
+                                ⚡
+                            </strong>
+
+                            <span>
+                                Very Active
+                            </span>
+
+                            <small>
+                                6–7 days/week
+                            </small>
+
+                        </button>
+
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================
+             STEP 3
+        ================================== -->
+
+        <div
+            class="step"
+            data-step="3"
+        >
+
+            <div class="step-icon">
+
+                <i class="ri-focus-3-line"></i>
+
+            </div>
+
+
+            <div class="step-heading">
+
+                <span class="step-number">
+                    STEP 03
+                </span>
+
+                <h1>
+                    What's your goal?
+                </h1>
+
+                <p>
+                    Choose the goal that best describes
+                    what you want to achieve.
+                </p>
+
+            </div>
+
+
+            <div class="goal-grid">
+
+
+                <button
+                    type="button"
+                    class="goal-card"
+                    data-goal="weight-loss"
+                >
+
+                    <div class="goal-icon">
+
+                        <i class="ri-arrow-down-line"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Lose Weight
+                        </h3>
+
+                        <p>
+                            Burn fat and improve body composition.
+                        </p>
+
+                    </div>
+
+                    <span class="selection-check">
+                        <i class="ri-check-line"></i>
+                    </span>
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="goal-card"
+                    data-goal="muscle-gain"
+                >
+
+                    <div class="goal-icon">
+
+                        <i class="ri-boxing-line"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Build Muscle
+                        </h3>
+
+                        <p>
+                            Increase strength and muscle mass.
+                        </p>
+
+                    </div>
+
+                    <span class="selection-check">
+                        <i class="ri-check-line"></i>
+                    </span>
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="goal-card"
+                    data-goal="weight-gain"
+                >
+
+                    <div class="goal-icon">
+
+                        <i class="ri-arrow-up-line"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Gain Weight
+                        </h3>
+
+                        <p>
+                            Build healthy weight and strength.
+                        </p>
+
+                    </div>
+
+                    <span class="selection-check">
+                        <i class="ri-check-line"></i>
+                    </span>
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="goal-card"
+                    data-goal="maintenance"
+                >
+
+                    <div class="goal-icon">
+
+                        <i class="ri-scales-2-line"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Stay Healthy
+                        </h3>
+
+                        <p>
+                            Maintain your current fitness level.
+                        </p>
+
+                    </div>
+
+                    <span class="selection-check">
+                        <i class="ri-check-line"></i>
+                    </span>
+
+                </button>
+
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================
+             STEP 4
+        ================================== -->
+
+        <div
+            class="step"
+            data-step="4"
+        >
+
+            <div class="step-icon">
+
+                <i class="ri-heart-pulse-line"></i>
+
+            </div>
+
+
+            <div class="step-heading">
+
+                <span class="step-number">
+                    STEP 04
+                </span>
+
+                <h1>
+                    How do you like to train?
+                </h1>
+
+                <p>
+                    We'll use this to build workouts
+                    that fit your lifestyle.
+                </p>
+
+            </div>
+
+
+            <div class="workout-grid">
+
+
+                <button
+                    type="button"
+                    class="workout-card"
+                    data-workout="gym"
+                >
+
+                    <div class="workout-visual gym-visual">
+
+                        <i class="ri-boxing-fill"></i>
+
+                    </div>
+
+                    <div class="workout-info">
+
+                        <h3>
+                            Gym Training
+                        </h3>
+
+                        <p>
+                            Equipment-based workouts
+                            with progressive overload.
+                        </p>
+
+                    </div>
+
+                    <span class="selection-check">
+                        <i class="ri-check-line"></i>
+                    </span>
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="workout-card"
+                    data-workout="home"
+                >
+
+                    <div class="workout-visual home-visual">
+
+                        <i class="ri-home-heart-line"></i>
+
+                    </div>
+
+                    <div class="workout-info">
+
+                        <h3>
+                            Home Training
+                        </h3>
+
+                        <p>
+                            Effective workouts with
+                            minimal equipment.
+                        </p>
+
+                    </div>
+
+                    <span class="selection-check">
+                        <i class="ri-check-line"></i>
+                    </span>
+
+                </button>
+
+
+            </div>
+
+
+            <div class="frequency-section">
+
+                <label>
+                    How many days can you train?
+                </label>
+
+                <div class="frequency-options">
+
+
+                    <button
+                        type="button"
+                        class="frequency-option"
+                        data-days="2"
+                    >
+                        2
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="frequency-option"
+                        data-days="3"
+                    >
+                        3
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="frequency-option"
+                        data-days="4"
+                    >
+                        4
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="frequency-option"
+                        data-days="5"
+                    >
+                        5
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="frequency-option"
+                        data-days="6"
+                    >
+                        6
+                    </button>
+
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================
+             STEP 5
+        ================================== -->
+
+        <div
+            class="step"
+            data-step="5"
+        >
+
+            <div class="step-icon">
+
+                <i class="ri-restaurant-2-line"></i>
+
+            </div>
+
+
+            <div class="step-heading">
+
+                <span class="step-number">
+                    STEP 05
+                </span>
+
+                <h1>
+                    Let's personalize your nutrition
+                </h1>
+
+                <p>
+                    Tell us about your eating preferences
+                    so your AI meal plan fits you.
+                </p>
+
+            </div>
+
+
+            <div class="nutrition-section">
+
+
+                <!-- Diet -->
+
+                <div class="nutrition-group">
+
+                    <label>
+                        Eating Preference
+                    </label>
+
+                    <div class="diet-options">
+
+
+                        <button
+                            type="button"
+                            class="diet-option"
+                            data-diet="balanced"
+                        >
+
+                            <i class="ri-restaurant-line"></i>
+
+                            <span>
+                                Balanced
+                            </span>
+
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="diet-option"
+                            data-diet="vegetarian"
+                        >
+
+                            <i class="ri-leaf-line"></i>
+
+                            <span>
+                                Vegetarian
+                            </span>
+
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="diet-option"
+                            data-diet="vegan"
+                        >
+
+                            <i class="ri-seedling-line"></i>
+
+                            <span>
+                                Vegan
+                            </span>
+
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="diet-option"
+                            data-diet="high-protein"
+                        >
+
+                            <i class="ri-fire-line"></i>
+
+                            <span>
+                                High Protein
+                            </span>
+
+                        </button>
+
+
+                    </div>
+
+                </div>
+
+
+                <!-- Allergies -->
+
+                <div class="nutrition-group">
+
+                    <label for="allergies">
+                        Allergies / Foods to Avoid
+                    </label>
+
+                    <div class="textarea-wrapper">
+
+                        <i class="ri-forbid-2-line"></i>
+
+                        <textarea
+                            id="allergies"
+                            placeholder="e.g. peanuts, dairy, shellfish..."
+                            rows="3"
+                        ></textarea>
+
+                    </div>
+
+                    <small>
+                        Separate multiple items with commas.
+                    </small>
+
+                </div>
+
+
+                <!-- AI Notice -->
+
+                <div class="ai-notice">
+
+                    <div class="ai-notice-icon">
+
+                        <i class="ri-sparkling-2-line"></i>
+
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            Your AI plan is almost ready
+                        </strong>
+
+                        <p>
+                            FitAI will use your answers to
+                            create a personalized fitness
+                            experience.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================
+             SUCCESS SCREEN
+        ================================== -->
+
+        <div
+            class="success-screen"
+            id="successScreen"
+        >
+
+            <div class="success-animation">
+
+                <div class="success-ring">
+
+                    <i class="ri-check-line"></i>
+
+                </div>
+
+                <span class="success-pulse"></span>
+
+            </div>
+
+
+            <span class="success-label">
+                PROFILE READY
+            </span>
+
+
+            <h1>
+                Your AI journey begins now.
+            </h1>
+
+
+            <p>
+                We've got everything we need to start
+                building your personalized fitness experience.
+            </p>
+
+
+            <div class="loading-ai">
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+                <p>
+                    Preparing your experience...
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================
+             NAVIGATION
+        ================================== -->
+
+        <div
+            class="navigation"
+            id="navigation"
+        >
+
+            <button
+                type="button"
+                class="back-btn"
+                id="backBtn"
+            >
+
+                <i class="ri-arrow-left-line"></i>
+
+                <span>
+                    Back
+                </span>
+
+            </button>
+
+
+            <button
+                type="button"
+                class="next-btn"
+                id="nextBtn"
+            >
+
+                <span id="nextText">
+                    Continue
+                </span>
+
+                <i class="ri-arrow-right-line"></i>
+
+            </button>
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =====================================
+         FOOTER
+    ====================================== -->
+
+    <div class="secure-footer">
+
+        <i class="ri-shield-check-line"></i>
+
+        Your information is private and securely stored.
+
+    </div>
+
+</main>
+
+
+
+<!-- Toastify -->
+<script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+
+
+<!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/12.16.0/firebase-app-compat.js"></script>
+
+<script src="https://www.gstatic.com/firebasejs/12.16.0/firebase-auth-compat.js"></script>
+
+<script src="https://www.gstatic.com/firebasejs/12.16.0/firebase-database-compat.js"></script>
+
+
+<!-- Firebase Configuration -->
+
+<script>
+
+const firebaseConfig = {
+    apiKey: "AIzaSyBp7OOtqEEgGwDWGdULCqZ-cl19Z9i95wQ",
+    authDomain: "hackathon-project-ba2ab.firebaseapp.com",
+    projectId: "hackathon-project-ba2ab",
+    storageBucket: "hackathon-project-ba2ab.firebasestorage.app",
+    messagingSenderId: "24364959497",
+    appId: "1:24364959497:web:c8e3e3bba96b2a95dc35d8",
+    databaseURL: "https://hackathon-project-ba2ab-default-rtdb.firebaseio.com/"
+};
+
+    firebase.initializeApp(firebaseConfig);
+
+</script>
+
+
+<!-- Onboarding JavaScript -->
+<script src="./onboarding.js"></script>
+```
+
+</body>
+
+</html>
